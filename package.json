@@ -1,0 +1,62 @@
+{
+  "name": "aegis-agent",
+  "version": "0.1.0",
+  "description": "Runtime safety and evaluation middleware for LLM agents — detectors, risk scoring, and testing utilities.",
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TechNxt05/Aegis-Agent.git"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "safety",
+    "agents",
+    "langchain",
+    "evaluation",
+    "hallucination",
+    "prompt-injection",
+    "grounding"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "prepublishOnly": "npm run build"
+  },
+  "bin": {
+    "aegis-agent": "./dist/cli.cjs",
+    "agent-safety": "./dist/cli.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.6"
+  }
+}
